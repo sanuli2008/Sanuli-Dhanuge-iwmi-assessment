@@ -4,8 +4,6 @@ import cv2
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-
-# Any additional libraries go under here
 import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
@@ -19,8 +17,6 @@ import seaborn as sns
 import warnings
 warnings.filterwarnings("ignore")
 
-
-# ── MaskNet definition (standalone so Inference.py runs without importing Model.py) ──
 
 class ConvBlock(nn.Module):
     def __init__(self, in_ch, out_ch, dropout_p=0.2):
@@ -62,8 +58,6 @@ class MaskNet(nn.Module):
     def forward(self, x):
         return self.classifier(self.gap(self.features(x)))
 
-
-# ── Inline prepare_data so Inference.py does not trigger Model.py's main() ──
 
 from torch.utils.data import random_split
 
@@ -142,9 +136,7 @@ def prepare_data(dataset_path: str, img_size: int = 128,
     return train_loader, val_loader, test_loader, class_to_idx, paths
 
 
-# ======================================================================
 # Task 3 — Basic Inference & Evaluation
-# ======================================================================
 
 class BasicInference:
 
@@ -180,21 +172,6 @@ class BasicInference:
 
     # 1. Core detection on a single static image
     def detect_images(self, image_path: str, save_path: str = None, show: bool = True):
-        """
-        Method
-        ------
-            Implement a function to read images and classify those
-            faces to either faces with masks or faces without masks.
-
-            Hint: Use haarcascade_frontalface_default to detect faces
-            in a static image.
-
-        Parameters
-        ----------
-        image_path : str  — path to input image (.jpg / .jpeg / .png)
-        save_path  : str  — optional path to save annotated result
-        show       : bool — display result with matplotlib
-        """
         img_bgr = cv2.imread(image_path)
         if img_bgr is None:
             raise FileNotFoundError(f"Image not found: {image_path}")
@@ -353,16 +330,6 @@ class BasicInference:
             acc = correct_by_class[cls] / max(total_by_class[cls], 1) * 100
             print(f"    {cls:<20} : {acc:.2f}%")
 
-        print("\n  Analysis Summary:")
-        print("  WHERE THE MODEL SUCCEEDS:")
-        print("  - Clear frontal faces with full mask coverage")
-        print("  - High-contrast images with distinct mask colours")
-        print("  - Standard lighting conditions")
-        print("\n  WHERE THE MODEL FAILS:")
-        print("  - Partially worn or pulled-down masks")
-        print("  - Heavy occlusion, unusual angles, or profile faces")
-        print("  - Low-resolution or motion-blurred face regions")
-        print("  - Scarves or hands near the face (false positives)")
 
         if dataset_paths and len(wrong_indices) > 0:
             sample = wrong_indices[:n_show]
