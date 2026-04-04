@@ -15,8 +15,11 @@ matplotlib>=3.7.0
 # Image handling
 Pillow>=9.5.0
 
-# Streamlit app (Task 4)
-streamlit>=1.28.0
-
+# Evaluation metrics
 scikit-learn>=1.3.0
+
+# Visualisation
 seaborn>=0.12.0
+
+# Streamlit app
+streamlit>=1.28.0
