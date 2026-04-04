@@ -2,24 +2,22 @@
 torch>=2.0.0
 torchvision>=0.15.0
 
-# Computer Vision
-opencv-python>=4.7.0
+# Computer Vision (headless version required for Streamlit Cloud — no libGL dependency)
+opencv-python-headless>=4.7.0
 
-# Data & Numerics
+# Data and Numerics
 numpy>=1.24.0
 pandas>=2.0.0
-
-# Visualisation
-matplotlib>=3.7.0
 
 # Image handling
 Pillow>=9.5.0
 
+# Visualisation
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
 # Evaluation metrics
 scikit-learn>=1.3.0
-
-# Visualisation
-seaborn>=0.12.0
 
 # Streamlit app
 streamlit>=1.28.0
