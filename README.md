@@ -19,7 +19,7 @@ A custom-built convolutional neural network that classifies faces as **masked** 
 ## Project Structure
 
 ```
-your-name-iwmi-assessment/
+Sanuli-Dhanuge-iwmi-assessment/
 ├── README.md
 ├── requirements.txt
 ├── src/
@@ -64,8 +64,8 @@ data/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/your-name-iwmi-assessment.git
-cd your-name-iwmi-assessment
+git clone https://github.com/sanuli2008/Sanuli-Dhanuge-iwmi-assessment.git
+cd Sanuli-Dhanuge-iwmi-assessment
 ```
 
 ### 2. Create and activate a virtual environment
